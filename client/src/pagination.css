@@ -1,0 +1,29 @@
+
+.rm-with-pagination .rm-page-footer {
+    @apply bg-white border-t border-gray-100 mx-10 text-xs;
+  }
+  .rm-with-pagination .rm-page-footer-left {
+    @apply text-green-500;
+  }
+  .rm-with-pagination .rm-page-header {
+    @apply bg-white border-b border-gray-100 mx-10;
+  }
+  .rm-with-pagination .rm-first-page-header {
+    @apply bg-white border-b border-gray-100;
+  }
+  
+  .rm-pagination-gap {
+    @apply border-t border-b border-gray-100 bg-gray-50;
+  }
+  
+  .rm-with-pagination .rm-page-footer::after {
+    @apply text-gray-500;
+  }
+  
+  .rm-with-pagination table tr:is(:first-child) {
+    @apply mt-4;
+  }
+  
+  .rm-with-pagination table tr:is(:last-child) {
+    @apply mb-4;
+  }
