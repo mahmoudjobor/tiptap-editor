@@ -1,0 +1,390 @@
+/* Enhanced Editor Layout - Fixed Version */
+
+/* Main container - ensure proper flexbox behavior */
+.enhanced-editor {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    box-sizing: border-box;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    min-height: 75vh;
+}
+
+/* Toolbar container - ensure it stays at top */
+.enhanced-editor .editor-toolbar {
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-bottom: 1px solid #e9ecef;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Editor content container - takes remaining space */
+.enhanced-editor .editor-content {
+    flex: 1;
+    overflow-y: auto;
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    position: relative;
+}
+
+/* ProseMirror editor styles */
+.enhanced-editor .ProseMirror {
+    outline: none;
+    border: none;
+    padding: 20px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #1f2937;
+    background: #ffffff;
+    min-height: calc(75vh - 120px);
+    
+    /* Ensure text wrapping and prevent overflow */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+/* Compact Toolbar - Fixed positioning and wrapping */
+.compact-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    min-height: 52px;
+    align-items: flex-start;
+    align-content: flex-start;
+}
+
+.compact-toolbar .toolbar-group {
+    display: flex;
+    gap: 3px;
+    margin-right: 12px;
+    margin-bottom: 4px;
+    border-right: 1px solid #d1d5db;
+    padding-right: 12px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.compact-toolbar .toolbar-group:last-child {
+    border-right: none;
+    margin-right: 0;
+}
+
+.compact-toolbar button,
+.compact-toolbar .toolbar-button {
+    min-width: 32px;
+    height: 32px;
+    padding: 6px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: white;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 1px;
+}
+
+.compact-toolbar button:hover,
+.compact-toolbar .toolbar-button:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.compact-toolbar button.is-active,
+.compact-toolbar .toolbar-button.is-active {
+    background: #10b981;
+    color: white;
+    border-color: #059669;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+}
+
+/* Comment buttons positioning - Bottom Right with Better Colors */
+.compact-toolbar .MuiBox-root[style*="absolute"] {
+    position: absolute !important;
+    right: 12px !important;
+    bottom: 8px !important; /* Changed from top to bottom */
+    z-index: 15 !important;
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+}
+
+.compact-toolbar .MuiBox-root[style*="absolute"] button {
+    font-size: 10px !important;
+    padding: 6px 12px !important;
+    min-height: 28px !important;
+    border-radius: 6px !important;
+    white-space: nowrap !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+    margin: 0 !important;
+    border: 1px solid #e2e8f0 !important;
+    
+    /* Better color scheme */
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+    color: #374151 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.compact-toolbar .MuiBox-root[style*="absolute"] button:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important;
+    border-color: #cbd5e1 !important;
+}
+
+/* Specific styling for Show Comments button */
+.compact-toolbar .MuiBox-root[style*="absolute"] button:first-child {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%) !important;
+    color: #1e40af !important;
+    border-color: #3b82f6 !important;
+}
+
+.compact-toolbar .MuiBox-root[style*="absolute"] button:first-child:hover {
+    background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%) !important;
+    border-color: #2563eb !important;
+}
+
+/* Specific styling for Add Comment button */
+.compact-toolbar .MuiBox-root[style*="absolute"] button:last-child {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%) !important;
+    color: #166534 !important;
+    border-color: #22c55e !important;
+}
+
+.compact-toolbar .MuiBox-root[style*="absolute"] button:last-child:hover {
+    background: linear-gradient(135deg, #bbf7d0 0%, #86efac 100%) !important;
+    border-color: #16a34a !important;
+}
+
+/* Professional document styles */
+.enhanced-editor .ProseMirror p {
+    margin: 0 0 12pt 0;
+    text-align: inherit;
+}
+
+.enhanced-editor .ProseMirror h1,
+.enhanced-editor .ProseMirror h2,
+.enhanced-editor .ProseMirror h3 {
+    font-weight: bold;
+    margin: 24pt 0 12pt 0;
+    color: #1a1a1a;
+}
+
+.enhanced-editor .ProseMirror h1 { 
+    font-size: 20pt; 
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 6pt;
+}
+.enhanced-editor .ProseMirror h2 { 
+    font-size: 16pt; 
+    border-bottom: 1px solid #f3f4f6;
+    padding-bottom: 4pt;
+}
+.enhanced-editor .ProseMirror h3 { 
+    font-size: 14pt; 
+}
+
+/* Table styles - CRITICAL for proper table rendering */
+.enhanced-editor .ProseMirror table,
+.enhanced-editor .ProseMirror .table-node-wrapper table {
+    border-collapse: collapse !important;
+    margin: 12pt 0 !important;
+    width: 100% !important;
+    table-layout: fixed !important;
+    display: table !important;
+    font-size: 11pt !important;
+}
+
+.enhanced-editor .ProseMirror tbody,
+.enhanced-editor .ProseMirror thead,
+.enhanced-editor .ProseMirror .table-node-wrapper tbody,
+.enhanced-editor .ProseMirror .table-node-wrapper thead {
+    display: table-row-group !important;
+}
+
+.enhanced-editor .ProseMirror tr,
+.enhanced-editor .ProseMirror .table-node-wrapper tr {
+    display: table-row !important;
+    height: auto !important;
+    min-height: 35px !important;
+}
+
+.enhanced-editor .ProseMirror td,
+.enhanced-editor .ProseMirror th,
+.enhanced-editor .ProseMirror .table-node-wrapper td,
+.enhanced-editor .ProseMirror .table-node-wrapper th {
+    border: 1pt solid #000 !important;
+    padding: 6pt 8pt !important;
+    vertical-align: top !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    display: table-cell !important;
+    min-width: 80px !important;
+    min-height: 35px !important;
+    height: auto !important;
+    line-height: 1.4 !important;
+}
+
+.enhanced-editor .ProseMirror th,
+.enhanced-editor .ProseMirror .table-node-wrapper th {
+    background: #f3f4f6 !important;
+    font-weight: bold !important;
+}
+
+/* Ensure table cells have content even if empty */
+.enhanced-editor .ProseMirror td:empty::before,
+.enhanced-editor .ProseMirror th:empty::before,
+.enhanced-editor .ProseMirror .table-node-wrapper td:empty::before,
+.enhanced-editor .ProseMirror .table-node-wrapper th:empty::before {
+    content: '\00a0';
+    display: inline-block;
+    min-height: 20px;
+}
+
+/* Ensure paragraphs inside cells don't break layout */
+.enhanced-editor .ProseMirror td > p,
+.enhanced-editor .ProseMirror th > p {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .compact-toolbar {
+        padding: 6px 12px;
+        gap: 4px;
+        min-height: 48px;
+    }
+    
+    .compact-toolbar button,
+    .compact-toolbar .toolbar-button {
+        min-width: 28px;
+        height: 28px;
+        padding: 4px 6px;
+        font-size: 10px;
+    }
+    
+    .compact-toolbar .MuiBox-root[style*="absolute"] {
+        right: 8px !important;
+        top: 8px !important;
+        gap: 4px !important;
+    }
+    
+    .compact-toolbar .MuiBox-root[style*="absolute"] button {
+        font-size: 9px !important;
+        padding: 4px 8px !important;
+        min-height: 24px !important;
+    }
+    
+    .enhanced-editor .ProseMirror {
+        padding: 12px;
+        font-size: 11pt;
+        line-height: 1.5;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .compact-toolbar {
+        padding: 8px 14px;
+    }
+    
+    .enhanced-editor .ProseMirror {
+        padding: 16px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .compact-toolbar,
+    .editor-toolbar {
+        display: none !important;
+    }
+    
+    .enhanced-editor {
+        box-shadow: none !important;
+        border: none !important;
+    }
+    
+    .enhanced-editor .ProseMirror {
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 12pt !important;
+    }
+}
+
+/* Sidebar transition improvements */
+.enhanced-editor {
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), margin 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Ensure toolbar adapts to container width */
+.compact-toolbar {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Fix any overflow issues */
+.enhanced-editor .editor-content {
+    overflow: hidden;
+}
+
+.enhanced-editor .ProseMirror {
+    overflow-y: auto;
+    max-width: 100%;
+}
+
+/* Page number overlay styles */
+.page-number-overlay,
+.fallback-page-number {
+    position: absolute !important;
+    bottom: 20px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    font-family: "Times New Roman", serif !important;
+    font-size: 12pt !important;
+    color: #666 !important;
+    pointer-events: none !important;
+    z-index: 1000 !important;
+    background: rgba(255,255,255,0.9) !important;
+    padding: 2px 6px !important;
+    border-radius: 3px !important;
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* Ensure pagination pages have relative positioning */
+.tiptap-pagination-page,
+.pagination-page {
+    position: relative !important;
+}

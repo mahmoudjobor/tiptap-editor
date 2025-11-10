@@ -1,0 +1,28 @@
+Sep 22 23:55:38 centos-vps.local systemd[1]: Starting MariaDB 10.5 database server...
+Sep 22 23:55:39 centos-vps.local mariadb-check-socket[805]: Socket file /var/lib/mysql/mysql.sock exists.
+Sep 22 23:55:39 centos-vps.local mariadb-check-socket[805]: No process is using /var/lib/mysql/mysql.sock, which means it is a garbage, so it will be removed automatically.
+Sep 22 23:55:39 centos-vps.local mariadb-prepare-db-dir[844]: Database MariaDB is probably initialized in /var/lib/mysql already, nothing is done.
+Sep 22 23:55:39 centos-vps.local mariadb-prepare-db-dir[844]: If this is not the case, make sure the /var/lib/mysql is empty before running mariadb-prepare-db-dir.
+Sep 22 23:55:41 centos-vps.local systemd[1]: Started MariaDB 10.5 database server.
+Sep 23 00:15:13 centos-vps.local systemd[1]: Stopping MariaDB 10.5 database server...
+Sep 23 00:15:14 centos-vps.local systemd[1]: mariadb.service: Deactivated successfully.
+Sep 23 00:15:14 centos-vps.local systemd[1]: Stopped MariaDB 10.5 database server.
+Sep 23 00:15:14 centos-vps.local systemd[1]: mariadb.service: Consumed 1.515s CPU time.
+Sep 23 00:15:14 centos-vps.local systemd[1]: Starting MariaDB 10.5 database server...
+Sep 23 00:15:14 centos-vps.local mariadb-prepare-db-dir[3147]: Database MariaDB is probably initialized in /var/lib/mysql already, nothing is done.
+Sep 23 00:15:14 centos-vps.local mariadb-prepare-db-dir[3147]: If this is not the case, make sure the /var/lib/mysql is empty before running mariadb-prepare-db-dir.
+Sep 23 00:15:14 centos-vps.local systemd[1]: Started MariaDB 10.5 database server.
+Sep 23 00:17:29 centos-vps.local systemd[1]: Stopping MariaDB 10.5 database server...
+Sep 23 00:17:30 centos-vps.local systemd[1]: mariadb.service: Deactivated successfully.
+Sep 23 00:17:30 centos-vps.local systemd[1]: Stopped MariaDB 10.5 database server.
+Sep 23 00:17:30 centos-vps.local systemd[1]: Starting MariaDB 10.5 database server...
+Sep 23 00:17:30 centos-vps.local mariadb-prepare-db-dir[3271]: Database MariaDB is probably initialized in /var/lib/mysql already, nothing is done.
+Sep 23 00:17:30 centos-vps.local mariadb-prepare-db-dir[3271]: If this is not the case, make sure the /var/lib/mysql is empty before running mariadb-prepare-db-dir.
+Sep 23 00:17:30 centos-vps.local systemd[1]: Started MariaDB 10.5 database server.
+Sep 23 00:19:08 centos-vps.local systemd[1]: Stopping MariaDB 10.5 database server...
+Sep 23 00:19:08 centos-vps.local systemd[1]: mariadb.service: Deactivated successfully.
+Sep 23 00:19:08 centos-vps.local systemd[1]: Stopped MariaDB 10.5 database server.
+Sep 23 00:19:08 centos-vps.local systemd[1]: Starting MariaDB 10.5 database server...
+Sep 23 00:19:09 centos-vps.local mariadb-prepare-db-dir[3403]: Database MariaDB is probably initialized in /var/lib/mysql already, nothing is done.
+Sep 23 00:19:09 centos-vps.local mariadb-prepare-db-dir[3403]: If this is not the case, make sure the /var/lib/mysql is empty before running mariadb-prepare-db-dir.
+Sep 23 00:19:09 centos-vps.local systemd[1]: Started MariaDB 10.5 database server.

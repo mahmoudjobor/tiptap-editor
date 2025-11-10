@@ -1,0 +1,85 @@
+/* TipTap Pagination Plus Styles */
+
+.tiptap-pagination-plus {
+  font-family: "Times New Roman", serif;
+  line-height: 1.15;
+  background: #f5f5f5;
+  padding: 20px;
+}
+
+.tiptap-pagination-plus .page {
+  background: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.tiptap-pagination-plus .page-header {
+  border-bottom: 1px solid #e5e5e5;
+  padding: 10px 0;
+  font-size: 10pt;
+  color: #666;
+  text-align: center;
+  background: white;
+}
+
+.tiptap-pagination-plus .page-footer {
+  border-top: 1px solid #e5e5e5;
+  padding: 10px 0;
+  font-size: 10pt;
+  color: #666;
+  text-align: center;
+  background: white;
+}
+
+.tiptap-pagination-plus .page-content {
+  background: white;
+  padding: 20px;
+}
+
+.tiptap-pagination-plus .page-gap {
+  background: #f5f5f5;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tiptap-pagination-plus table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12pt 0;
+  font-size: 11pt;
+}
+
+.tiptap-pagination-plus table td,
+.tiptap-pagination-plus table th {
+  border: 1pt solid #000;
+  padding: 4pt 8pt;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+
+.tiptap-pagination-plus table th {
+  font-weight: bold;
+  background-color: #f2f2f2;
+}
+
+@media print {
+  .tiptap-pagination-plus {
+    background: white !important;
+    padding: 0 !important;
+  }
+  
+  .tiptap-pagination-plus .page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: always;
+  }
+  
+  .tiptap-pagination-plus .page-gap {
+    display: none !important;
+  }
+}

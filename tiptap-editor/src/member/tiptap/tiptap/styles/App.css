@@ -1,0 +1,455 @@
+
+/* TipTap Editor Styles for MTP Integration - FIXED VERSION */
+/* Critical styles for proper DOCX import handling */
+
+/* IMPORTANT: Override MTP global CSS that interferes with editor */
+.mtp-editor-container h1, 
+.mtp-editor-container h2, 
+.mtp-editor-container h3, 
+.mtp-editor-container h4, 
+.mtp-editor-container h5, 
+.mtp-editor-container h6 {
+  font-size: unset !important;
+  font-weight: unset !important;
+}
+
+/* Override any CSS that forces all headings to inherit font-size */
+.mtp-editor-container .ProseMirror h1,
+.mtp-editor-container .ProseMirror h2,
+.mtp-editor-container .ProseMirror h3,
+.mtp-editor-container .ProseMirror h4,
+.mtp-editor-container .ProseMirror h5,
+.mtp-editor-container .ProseMirror h6,
+.tiptap-editor-content h1,
+.tiptap-editor-content h2,
+.tiptap-editor-content h3,
+.tiptap-editor-content h4,
+.tiptap-editor-content h5,
+.tiptap-editor-content h6 {
+  font-size: revert !important;
+  font-weight: revert !important;
+}
+
+
+
+/* Existing Editor Styles */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: auto; /* Allow scrolling for the entire website */
+  height: auto; /* Allow natural height growth */
+  min-height: 100%; /* Ensure minimum full height */
+  width: 100%;
+}
+/* Add smooth transitions for editor content */
+.tiptap-editor-content {
+  transition: opacity 0.2s ease;
+}
+
+/* Loading state */
+.tiptap-editor-content.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Add some basic styles for the editor content */
+.tiptap-editor-content {
+  padding: 1rem;
+  min-height: 200px;
+  outline: none;
+}
+
+/* Add some spacing for the editor container */
+.editor-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Reference chip styling */
+.ref-chip,
+a[style*="font-size: 10pt"][style*="font-style: italic"] {
+  display: inline-block !important;
+  font-size: 10pt !important;
+  font-style: italic !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  border: 1px solid rgba(0,0,0,0.12) !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+  background: rgba(0,0,0,0.03) !important;
+  margin: 2px 0 !important;
+  transition: box-shadow 0.2s ease !important;
+}
+
+.ref-chip:hover,
+a[style*="font-size: 10pt"][style*="font-style: italic"]:hover {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12) !important;
+  background: rgba(0,0,0,0.06) !important;
+}
+
+/* Ensure reference paragraphs have minimal spacing */
+p:has(.ref-chip),
+p:has(a[style*="font-size: 10pt"][style*="font-style: italic"]) {
+  margin: 2px 0 !important;
+  padding: 2px 0 !important;
+  line-height: 1.2 !important;
+}
+
+/* Remove margin from empty paragraphs */
+.tiptap-editor-content p:empty {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.15;
+  min-height: 1em;
+}
+
+/* Also handle paragraphs with only line breaks */
+.tiptap-editor-content p:has(br:only-child) {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Default paragraph styling like Word - only apply if no font-family is set */
+.tiptap-editor-content p:not([style*="font-family"]) {
+  margin: 0 0 6pt 0;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 11pt;
+  line-height: 1.15;
+}
+
+/* For paragraphs that do have font-family set, just apply the other defaults */
+.tiptap-editor-content p[style*="font-family"] {
+  margin: 0 0 6pt 0;
+  font-size: 11pt;
+  line-height: 1.15;
+}
+
+/* Tab indentation support */
+.tiptap-editor-content .tab-indent {
+  margin-left: 0.5in; /* Half inch like Word default tab stop */
+}
+
+.tiptap-editor-content .tab-indent-2 {
+  margin-left: 1in;
+}
+
+.tiptap-editor-content .tab-indent-3 {
+  margin-left: 1.5in;
+}
+
+.fixed-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 10px 20px;
+}
+.editor-content {
+  word-break: break-word;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  max-width: 100%;
+}
+
+.editor-content table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  display: block;
+  overflow-x: auto;
+  margin: 1rem 0;
+  margin: 0 auto;
+  border: 1px solid black;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+.editor-content td,
+.editor-content th {
+  border: 1px solid black;
+  padding: 8px;
+}
+
+.editor-content thead {
+  background-color: #f5f5f5;
+}
+
+.editor-content * {
+  box-sizing: border-box;
+  word-break: break-word;
+}
+
+.tiptap-editor-content {
+  width: 100%;
+  max-width: 17.7cm;
+  margin: 0 auto;
+  padding: 2cm;
+}
+
+/* Title and Subtitle styles applied via heading attributes/classes */
+.tiptap-editor-content .doc-title,
+.tiptap-editor-content h1.doc-title {
+  font-size: 24pt !important;
+  line-height: 1.15 !important;
+  font-weight: 700 !important;
+}
+
+.tiptap-editor-content .doc-subtitle,
+.tiptap-editor-content h2.doc-subtitle {
+  font-size: 14pt !important;
+  line-height: 1.2 !important;
+  font-weight: 500 !important;
+  color: rgba(0,0,0,0.75) !important;
+}
+
+/* Reference chip styling (ensure small italic 10pt look) */
+.tiptap-editor-content .ref-chip,
+.ref-chip {
+  font-size: 10pt !important;
+  font-style: italic !important;
+  display: inline-block !important;
+}
+
+.tiptap-editor-content > :first-child {
+  margin-top: 0;
+}
+
+.tiptap-editor-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* IMPROVED PAGINATION STYLES */
+/* Page break styling */
+.pagination-break,
+[data-type='page-break'] {
+  display: block !important;
+  height: 2px !important;
+  border-top: 2px dashed #ccc !important;
+  margin: 1.5rem 0 !important;
+  text-align: center !important;
+  position: relative !important;
+  page-break-before: always !important;
+  background: transparent !important;
+  width: 100% !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+}
+
+.pagination-break span,
+[data-type='page-break'] span {
+  color: #999 !important;
+  font-size: 0.8rem !important;
+  background: white !important;
+  padding: 0 10px !important;
+  position: relative !important;
+  top: -0.8em !important;
+  display: inline-block !important;
+}
+
+/* Visual page boundaries for editing mode */
+.page-boundary {
+  height: 1px;
+  background: #ddd;
+  margin: 20px 0;
+  position: relative;
+}
+
+.page-boundary::after {
+  content: 'Page ' attr(data-page);
+  position: absolute;
+  right: 0;
+  top: -10px;
+  font-size: 0.7rem;
+  color: #999;
+  background: white;
+  padding: 2px 5px;
+}
+
+/* Print-specific styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .pagination-break,
+  [data-type='page-break'] {
+    page-break-before: always !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .page-boundary {
+    display: none !important;
+  }
+
+  /* Ensure editor content prints properly */
+  .tiptap-editor-content {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  /* Table printing improvements */
+  .editor-content table,
+  .tiptap-table {
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+
+  /* Hide unnecessary UI elements when printing */
+  .no-print,
+  .pagination-toolbar {
+    display: none !important;
+  }
+
+  /* Ensure proper page margins for printing */
+  @page {
+    margin: 2cm;
+    size: A4;
+  }
+}
+
+/* No print class for UI elements */
+.no-print {
+  /* Hide elements during printing */
+  display: block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .tiptap-editor-content {
+    padding: 1rem;
+    max-width: 100%;
+  }
+
+  .pagination-break,
+  [data-type='page-break'] {
+    margin: 1rem 0;
+  }
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
